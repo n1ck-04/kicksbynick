@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All sneakers | KicksbyNick</title>
+  <meta name="description" content="Browse, search, filter and sort every sneaker at KicksbyNick.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">KicksbyNick</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html" aria-current="page">Shop</a>
+      </nav>
+      <div class="header-actions">
+        <a class="action-search" href="shop.html#search">Search</a>
+        <a class="action-account" href="login.html">Account</a>
+        <a class="action-cart" href="cart.html">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container shop">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / <span aria-current="page">Shop</span>
+    </nav>
+
+    <div class="page-heading">
+      <h1>All sneakers</h1>
+      <p id="product-count" role="status"></p>
+    </div>
+
+    <div class="search-and-sort">
+      <input class="field" id="search" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off">
+      <button class="field filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">Filter</button>
+      <select class="field" id="sort" aria-label="Sort products">
+        <option value="price-asc">Sort by: Price, low to high</option>
+        <option value="price-desc">Sort by: Price, high to low</option>
+        <option value="name-asc">Sort by: Name, A to Z</option>
+      </select>
+    </div>
+
+    <div class="results">
+      <!-- The checkboxes are added by js/shop.js -->
+      <form class="filters" id="filters" hidden aria-labelledby="filters-title">
+        <p class="filters-title" id="filters-title">Filters</p>
+        <fieldset id="filter-brand"><legend>Brand</legend></fieldset>
+        <fieldset id="filter-size"><legend>Size</legend></fieldset>
+        <fieldset id="filter-colour"><legend>Colour</legend></fieldset>
+        <fieldset id="filter-price"><legend>Price</legend></fieldset>
+        <button class="button button-secondary" id="clear-filters" type="button">Clear filters</button>
+      </form>
+
+      <div class="result-list">
+        <ul class="product-grid shop-grid" id="product-grid"></ul>
+        <div class="status" id="status">
+          <p id="status-text" role="status">Loading sneakers…</p>
+          <button class="button button-secondary" id="status-button" type="button" hidden></button>
+        </div>
+        <button class="button button-secondary load-more" id="load-more" type="button" hidden>Load more</button>
+      </div>
+    </div>
+
+    <noscript><p>Turn on JavaScript in your browser to see the sneakers.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo">KicksbyNick</p>
+        <p class="footer-line">Sneakers for the street, the court and the run.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
