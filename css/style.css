@@ -1,0 +1,454 @@
+/* KicksbyNick styles. Values come from the Task 2 style guide. */
+
+/* ---------- Fonts ---------- */
+@font-face {
+  font-family: "Archivo Black";
+  src: url("../fonts/archivo-black.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Extra characters, including the rupee sign */
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+
+/* ---------- Style guide values ---------- */
+:root {
+  --color-black: #111111;
+  --color-white: #ffffff;
+  --color-light-grey: #f4f4f2;
+  --color-dark-grey: #5c5c5c;
+  --color-mid-grey: #8a8a8a;
+  --color-blue: #1f3dff;
+  --color-dark-blue: #1429b8;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-80: 80px;
+
+  --radius-4: 4px;
+  --side-margin: 16px;
+
+  --font-heading: "Archivo Black", "Arial Black", sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+.banner :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* Content area: up to 1200px wide, centred */
+.container {
+  width: min(1200px, 100% - 2 * var(--side-margin));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 2;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-white);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Buttons and links ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 var(--space-24);
+  border-radius: var(--radius-4);
+  font-weight: 600;
+}
+
+.button-main {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.button-main:hover {
+  background: var(--color-dark-blue);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  color: var(--color-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: var(--color-dark-blue);
+}
+
+/* ---------- Navigation bar (mobile first: two rows) ---------- */
+.site-header {
+  border-bottom: 1px solid var(--color-mid-grey);
+}
+
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  column-gap: var(--space-16);
+  align-items: center;
+  padding-block: var(--space-8) var(--space-4);
+}
+
+/* Lets Search, Account and Cart take their own places in the grid */
+.header-actions {
+  display: contents;
+}
+
+.logo {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.site-header a:not(.logo),
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-header a:hover,
+.footer-nav a:hover,
+.main-nav [aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.site-header .logo:hover {
+  text-decoration: none;
+}
+
+.header-inner .logo {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.action-account {
+  grid-area: 1 / 2;
+}
+
+.action-cart {
+  grid-area: 1 / 3;
+}
+
+.main-nav {
+  grid-area: 2 / 1;
+  display: flex;
+  gap: var(--space-24);
+}
+
+.action-search {
+  grid-area: 2 / 2 / auto / span 2;
+  justify-self: end;
+}
+
+/* ---------- Banner ---------- */
+.banner {
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.banner-inner {
+  position: relative;
+  padding-top: var(--space-32);
+}
+
+.banner-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  max-width: 560px;
+}
+
+.banner h1 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.banner p {
+  max-width: 260px;
+}
+
+/* The photo fades into the black background */
+.banner-photo {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 420px;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%);
+}
+
+/* ---------- Featured products ---------- */
+.featured {
+  padding-block: var(--space-24) var(--space-48);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
+}
+
+.section-heading h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.section-heading .text-link {
+  flex-shrink: 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-24) var(--space-16);
+  list-style: none;
+}
+
+.product-card {
+  display: block;
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-12);
+  border-radius: var(--radius-4);
+  background: var(--color-light-grey);
+}
+
+.product-name,
+.product-price {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.product-card:hover .product-name {
+  text-decoration: underline;
+}
+
+.product-brand {
+  margin-block: var(--space-4);
+  color: var(--color-dark-grey);
+  font-size: 14px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-block: var(--space-32);
+}
+
+.footer-line {
+  margin-top: var(--space-4);
+  font-size: 14px;
+}
+
+.footer-nav {
+  display: flex;
+  gap: var(--space-32);
+}
+
+/* ---------- Tablet and desktop ---------- */
+@media (min-width: 768px) {
+  :root {
+    --side-margin: 32px;
+  }
+
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    padding-block: var(--space-16);
+  }
+
+  .main-nav {
+    gap: var(--space-48);
+  }
+
+  .header-actions {
+    display: flex;
+    gap: var(--space-32);
+  }
+
+  .banner-inner {
+    display: flex;
+    align-items: center;
+    min-height: 560px;
+    padding-top: 0;
+  }
+
+  .banner h1 {
+    font-size: clamp(40px, 4.6vw, 56px);
+  }
+
+  .banner p {
+    max-width: none;
+  }
+
+  .banner-photo {
+    top: 0;
+    right: max(0px, 50% - 720px);
+    left: auto;
+    width: auto;
+    height: 100%;
+    transform: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%, #000 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 30%, #000 85%, transparent);
+  }
+
+  .featured {
+    padding-block: var(--space-48) var(--space-80);
+  }
+
+  .section-heading {
+    margin-bottom: var(--space-32);
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .product-grid {
+    gap: var(--space-24);
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-48);
+  }
+}
+
+/* Four products in a row once there is room for them */
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Tablet: shrink the photo so the whole shoe shows beside the text */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .banner p {
+    max-width: 300px;
+  }
+
+  .banner-photo {
+    top: 50%;
+    right: -10vw;
+    bottom: auto;
+    width: 73vw;
+    height: auto;
+    transform: translateY(-50%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 25%), linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 25%), linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+    mask-composite: intersect;
+  }
+}
+
+/* Very small phones: keep the top row on one line */
+@media (max-width: 359px) {
+  .logo {
+    font-size: 18px;
+  }
+}
