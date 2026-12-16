@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | KicksbyNick</title>
+  <meta name="description" content="Log in to your KicksbyNick account to see your order history.">
+  <!-- Raise the ?v= number when these files change, so browsers load the new version -->
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <script src="js/config.js?v=9" defer></script>
+  <script src="js/products.js?v=9" defer></script>
+  <script src="js/cart.js?v=9" defer></script>
+  <script src="js/forms.js?v=9" defer></script>
+  <script src="js/supabase.js?v=9" defer></script>
+  <script src="js/auth.js?v=9" defer></script>
+  <script src="js/login.js?v=9" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">KicksbyNick</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+      </nav>
+      <div class="header-actions">
+        <a class="action-search" href="shop.html#search">Search</a>
+        <a class="action-account" href="login.html" aria-current="page">Account</a>
+        <a class="action-cart" href="cart.html">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container cart-page auth-page">
+    <h1>Log in</h1>
+
+    <!-- The fields have no name attribute, so a password can never end up in the page address -->
+    <form class="form-section" id="login-form" novalidate>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input class="field" id="email" type="email" autocomplete="username" maxlength="254" required aria-describedby="email-error">
+        <p class="field-error" id="email-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input class="field" id="password" type="password" autocomplete="current-password" maxlength="72" required aria-describedby="password-error">
+        <p class="field-error" id="password-error" hidden></p>
+      </div>
+      <p class="field-error" id="form-error" role="alert" hidden></p>
+      <button class="button button-main" type="submit">Log in</button>
+    </form>
+
+    <p class="auth-switch">New to KicksbyNick? <a id="switch-link" href="signup.html">Create an account</a></p>
+    <noscript><p>Turn on JavaScript in your browser to log in.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo">KicksbyNick</p>
+        <p class="footer-line">Sneakers for the street, the court and the run.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

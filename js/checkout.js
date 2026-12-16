@@ -1,4 +1,5 @@
 // Checkout page: shows the order, checks the shipping and payment details, and confirms the order.
+// Orders from logged-in users are saved to their account.
 // The payment is simulated. Card details are only checked on this page. They are never sent or saved.
 
 const pageTitle = document.getElementById("page-title");
@@ -7,19 +8,17 @@ const statusText = document.getElementById("status-text");
 const statusButton = document.getElementById("status-button");
 const statusLink = document.getElementById("status-link");
 const form = document.getElementById("checkout-form");
+const placeOrderButton = form.querySelector("[type=submit]");
 const confirmation = document.getElementById("confirmation");
 
 let products = new Map(); // product details from the API, by ID
 let order = []; // the cart items shown in the order summary
 let orderPlaced = false;
+let user = null; // the logged-in user, if there is one
 
 /* ---------- Validation rules ---------- */
 
 const onlyDigits = (text) => text.replace(/\D/g, "");
-
-function isName(text) {
-  return /^[\p{L}\p{M}][\p{L}\p{M} .'’-]+$/u.test(text);
-}
 
 // The Luhn check: a sum that real card numbers always pass, so it catches typing mistakes.
 function passesLuhnCheck(number) {
@@ -50,45 +49,22 @@ function checkExpiry(text) {
   return firstDayAfterExpiry > new Date() ? "" : "This card has expired";
 }
 
-// Each rule returns a message if the value is wrong, or an empty string if it is fine.
-const rules = {
-  "full-name": (text) => (isName(text) ? "" : "Enter your full name, using letters only"),
-  email: (text) => (/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(text) ? "" : "Enter an email address, such as name@example.com"),
+const checkForm = setUpValidation({
+  "full-name": (text) => checkName(text, "Enter your full name, using letters only"),
+  email: checkEmail,
   phone: (text) =>
     /^(\+?91|0)?[6-9]\d{9}$/.test(text.replace(/[\s()-]/g, "")) ? "" : "Enter a 10-digit Indian mobile number",
   address: (text) => (text.length >= 8 ? "" : "Enter your house number, street and area"),
-  city: (text) => (isName(text) ? "" : "Enter your city"),
+  city: (text) => checkName(text, "Enter your city"),
   state: (text) => (text ? "" : "Select your state"),
   pin: (text) => (/^[1-9]\d{2} ?\d{3}$/.test(text) ? "" : "Enter a 6-digit PIN code"),
-  "card-name": (text) => (isName(text) ? "" : "Enter the name shown on the card"),
+  "card-name": (text) => checkName(text, "Enter the name shown on the card"),
   "card-number": checkCardNumber,
   expiry: checkExpiry,
   cvv: (text) => (/^\d{3}$/.test(text) ? "" : "Enter the 3-digit CVV")
-};
-
-const fields = Object.keys(rules).map((id) => document.getElementById(id));
-const valueOf = (id) => document.getElementById(id).value.trim();
-
-// Checks one field, shows or clears its message, and returns true if the field is fine.
-function checkField(field) {
-  const message = rules[field.id](field.value.trim());
-  const error = document.getElementById(`${field.id}-error`);
-  error.textContent = message;
-  error.hidden = !message;
-  field.setAttribute("aria-invalid", String(Boolean(message)));
-  return !message;
-}
-
-fields.forEach((field) => {
-  // Check a field when the visitor leaves it, but don't complain about one they haven't filled in yet.
-  field.addEventListener("blur", () => {
-    if (field.value.trim()) checkField(field);
-  });
-  // Once a field has a message, check it on every change so the message goes as soon as it is fixed.
-  field.addEventListener("input", () => {
-    if (field.getAttribute("aria-invalid") === "true") checkField(field);
-  });
 });
+
+const valueOf = (id) => document.getElementById(id).value.trim();
 
 /* ---------- Typing help ---------- */
 
@@ -158,23 +134,62 @@ async function loadOrder() {
   }
 }
 
-/* ---------- Placing the order ---------- */
+/* ---------- Logged-in users ---------- */
 
-function createOrderNumber() {
-  const random = crypto.getRandomValues(new Uint32Array(1))[0];
-  return `KBN-${String(random % 1000000).padStart(6, "0")}`;
+// Fills in the name and email of a logged-in user, and says whether the order will be saved.
+async function loadUser() {
+  user = await getUser();
+  document.getElementById("guest-note").hidden = Boolean(user);
+  document.getElementById("user-note").hidden = !user;
+  if (!user) return;
+
+  document.getElementById("user-note-email").textContent = user.email;
+  const nameField = document.getElementById("full-name");
+  const emailField = document.getElementById("email");
+  nameField.value = nameField.value || getUserName(user);
+  emailField.value = emailField.value || user.email;
 }
 
-function showConfirmation() {
+/* ---------- Placing the order ---------- */
+
+// Saves the order to the user's account and returns its number. The database works out the total
+// from its own prices. It refuses the order if that isn't the total the visitor saw.
+async function saveOrder() {
+  const { data, error } = await supabaseClient.rpc("place_order", {
+    items: order.map(({ id, size, quantity }) => ({ id, size, quantity })),
+    expected_total: getCartTotal(order, products)
+  });
+  if (error) throw error;
+  return data;
+}
+
+// Orders placed without an account aren't saved, so they only need a random number.
+function createGuestOrderNumber() {
+  const random = crypto.getRandomValues(new Uint32Array(1))[0];
+  return `G${String(random % 1000000).padStart(6, "0")}`;
+}
+
+function describeOrderError(error) {
+  const messages = {
+    total_changed: "A price has changed. Check the new total, then place your order again.",
+    item_unavailable: "Something in your cart is no longer available in that size. Go back to your cart and remove it."
+  };
+  console.error(error);
+  if (error.code === "42501") return "You have been logged out. Log in again, or reload the page to order without an account.";
+  return messages[error.message] || "We couldn't place your order. Check your connection and try again.";
+}
+
+function showConfirmation(orderNumber) {
   pageTitle.textContent = "Order placed";
   document.title = "Order placed | KicksbyNick";
   document.getElementById("confirmation-text").textContent =
     `Thank you, ${valueOf("full-name")}. Your order is for delivery to ` +
     `${valueOf("address")}, ${valueOf("city")}, ${valueOf("state")} ${valueOf("pin")}.`;
-  document.getElementById("order-title").textContent = `Order ${createOrderNumber()}`;
+  document.getElementById("order-title").textContent = `Order KBN-${orderNumber}`;
   document.getElementById("confirmation-items").replaceChildren(...createOrderLines());
   document.getElementById("confirmation-total").textContent = rupees.format(getCartTotal(order, products));
 
+  document.getElementById("account-link").hidden = !user;
   document.getElementById("back-link").hidden = true;
   form.hidden = true;
   confirmation.hidden = false;
@@ -182,18 +197,25 @@ function showConfirmation() {
   pageTitle.focus(); // screen readers then read the new title
 }
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  showFormError("");
+  if (!checkForm()) return;
 
-  // Check every field, so all the messages show at once.
-  const wrongFields = fields.filter((field) => !checkField(field));
-  if (wrongFields.length > 0) {
-    wrongFields[0].focus();
+  let orderNumber;
+  setBusy(placeOrderButton, true);
+  try {
+    orderNumber = user ? await saveOrder() : createGuestOrderNumber();
+  } catch (error) {
+    showFormError(describeOrderError(error));
+    if (error.message === "total_changed") loadOrder(); // shows the new prices
     return;
+  } finally {
+    setBusy(placeOrderButton, false);
   }
 
   orderPlaced = true;
-  showConfirmation();
+  showConfirmation(orderNumber);
   saveCart([]);
   form.reset(); // clears the card details from the page
 });
@@ -207,7 +229,11 @@ statusButton.addEventListener("click", () => {
 // What they have typed stays in the form.
 window.addEventListener("storage", loadOrder);
 window.addEventListener("pageshow", (event) => {
-  if (event.persisted) loadOrder();
+  if (event.persisted) {
+    loadUser();
+    loadOrder();
+  }
 });
 
+loadUser();
 loadOrder();

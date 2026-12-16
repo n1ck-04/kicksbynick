@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | KicksbyNick</title>
+  <meta name="description" content="Create a KicksbyNick account to keep your order history in one place.">
+  <!-- Raise the ?v= number when these files change, so browsers load the new version -->
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <script src="js/config.js?v=9" defer></script>
+  <script src="js/products.js?v=9" defer></script>
+  <script src="js/cart.js?v=9" defer></script>
+  <script src="js/forms.js?v=9" defer></script>
+  <script src="js/supabase.js?v=9" defer></script>
+  <script src="js/auth.js?v=9" defer></script>
+  <script src="js/signup.js?v=9" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">KicksbyNick</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+      </nav>
+      <div class="header-actions">
+        <a class="action-search" href="shop.html#search">Search</a>
+        <a class="action-account" href="login.html" aria-current="page">Account</a>
+        <a class="action-cart" href="cart.html">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container cart-page auth-page">
+    <h1>Create an account</h1>
+
+    <!-- The fields have no name attribute, so a password can never end up in the page address -->
+    <form class="form-section" id="signup-form" novalidate>
+      <div class="form-field">
+        <label for="full-name">Full name</label>
+        <input class="field" id="full-name" type="text" autocomplete="name" maxlength="80" required aria-describedby="full-name-error">
+        <p class="field-error" id="full-name-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input class="field" id="email" type="email" autocomplete="username" maxlength="254" required aria-describedby="email-error">
+        <p class="field-error" id="email-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input class="field" id="password" type="password" autocomplete="new-password" maxlength="72" required aria-describedby="password-hint password-error">
+        <p class="field-hint" id="password-hint">At least 8 characters, with a letter and a number.</p>
+        <p class="field-error" id="password-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label for="confirm-password">Confirm password</label>
+        <input class="field" id="confirm-password" type="password" autocomplete="new-password" maxlength="72" required aria-describedby="confirm-password-error">
+        <p class="field-error" id="confirm-password-error" hidden></p>
+      </div>
+      <p class="field-error" id="form-error" role="alert" hidden></p>
+      <button class="button button-main" type="submit">Create account</button>
+    </form>
+
+    <p class="form-note" id="confirm-email" tabindex="-1" hidden>Check your email and open the link to confirm your account. Then log in.</p>
+
+    <p class="auth-switch">Already have an account? <a id="switch-link" href="login.html">Log in</a></p>
+    <noscript><p>Turn on JavaScript in your browser to create an account.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo">KicksbyNick</p>
+        <p class="footer-line">Sneakers for the street, the court and the run.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

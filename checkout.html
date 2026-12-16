@@ -6,11 +6,14 @@
   <title>Checkout | KicksbyNick</title>
   <meta name="description" content="Enter your shipping and payment details to place your KicksbyNick order.">
   <!-- Raise the ?v= number when these files change, so browsers load the new version -->
-  <link rel="stylesheet" href="css/style.css?v=8">
-  <script src="js/config.js?v=8" defer></script>
-  <script src="js/products.js?v=8" defer></script>
-  <script src="js/cart.js?v=8" defer></script>
-  <script src="js/checkout.js?v=8" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <script src="js/config.js?v=9" defer></script>
+  <script src="js/products.js?v=9" defer></script>
+  <script src="js/cart.js?v=9" defer></script>
+  <script src="js/forms.js?v=9" defer></script>
+  <script src="js/supabase.js?v=9" defer></script>
+  <script src="js/auth.js?v=9" defer></script>
+  <script src="js/checkout.js?v=9" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -47,6 +50,8 @@
       <div class="form-sections">
         <section class="form-section" aria-labelledby="shipping-title">
           <h2 id="shipping-title">Shipping details</h2>
+          <p class="form-note" id="guest-note" hidden><a href="login.html?next=checkout">Log in</a> to save this order to your account, or continue without one.</p>
+          <p class="form-note" id="user-note" hidden>Logged in as <span id="user-note-email"></span>. This order will be saved to your account.</p>
           <div class="form-field">
             <label for="full-name">Full name</label>
             <input class="field" id="full-name" type="text" autocomplete="shipping name" maxlength="80" required aria-describedby="full-name-error">
@@ -163,6 +168,7 @@
           <div class="summary-total"><dt>Total</dt><dd id="total"></dd></div>
         </dl>
         <button class="button button-main" type="submit">Place order</button>
+        <p class="field-error" id="form-error" role="alert" hidden></p>
       </section>
     </form>
 
@@ -177,7 +183,10 @@
         </dl>
       </section>
       <p>This is a student project, so no money was taken and nothing will be delivered.</p>
-      <a class="button button-main" href="shop.html">Continue shopping</a>
+      <div class="button-row">
+        <a class="button button-main" href="shop.html">Continue shopping</a>
+        <a class="button button-secondary" id="account-link" href="account.html" hidden>View order history</a>
+      </div>
     </div>
 
     <noscript><p>Turn on JavaScript in your browser to check out.</p></noscript>

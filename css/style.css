@@ -153,6 +153,11 @@ h2,
   cursor: pointer;
 }
 
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .button-main {
   background: var(--color-blue);
   color: var(--color-white);
@@ -917,8 +922,81 @@ h2,
   max-width: 760px;
 }
 
-.confirmation .button {
-  justify-self: start;
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.form-note a,
+.auth-switch a {
+  color: var(--color-blue);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.form-note a:hover,
+.auth-switch a:hover {
+  color: var(--color-dark-blue);
+}
+
+.form-note span {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Login, signup and account pages ---------- */
+.auth-page > * {
+  max-width: 480px;
+}
+
+
+.auth-page .button {
+  margin-top: var(--space-8);
+}
+
+.field-hint {
+  margin-top: var(--space-8);
+  color: var(--color-dark-grey);
+  font-size: 14px;
+}
+
+.auth-switch {
+  margin-top: var(--space-24);
+}
+
+.user-name,
+.order-number {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.user-name,
+.user-email {
+  overflow-wrap: anywhere;
+}
+
+.user-email,
+.order-date {
+  margin-top: var(--space-4);
+  color: var(--color-dark-grey);
+  font-size: 14px;
+}
+
+.order-history h2 {
+  margin-bottom: var(--space-24);
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.order-history .button {
+  margin-top: var(--space-16);
+}
+
+.order-list {
+  display: grid;
+  gap: var(--space-24);
+  list-style: none;
 }
 
 /* ---------- Footer ---------- */
@@ -1037,7 +1115,8 @@ h2,
     column-gap: var(--space-24);
   }
 
-  .form-section h2 {
+  .form-section h2,
+  .order-history h2 {
     font-size: 28px;
   }
 
@@ -1121,6 +1200,11 @@ h2,
   .cart-layout {
     grid-template-columns: minmax(0, 1fr) 384px;
     gap: 56px;
+  }
+
+  /* The order history comes first on desktop, like the cart items */
+  .order-history {
+    grid-area: 1 / 1;
   }
 
   /* The filters are always open beside the products */
