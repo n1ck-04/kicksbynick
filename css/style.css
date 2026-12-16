@@ -1078,9 +1078,13 @@ h2,
   }
 }
 
-/* Very small phones: keep the top row on one line */
+/* Very small phones: keep the header and cart rows on one line */
 @media (max-width: 359px) {
   .logo {
     font-size: 18px;
+  }
+
+  .cart-item {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
   }
 }
