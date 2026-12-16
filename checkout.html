@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | KicksbyNick</title>
+  <meta name="description" content="Enter your shipping and payment details to place your KicksbyNick order.">
+  <!-- Raise the ?v= number when these files change, so browsers load the new version -->
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/config.js?v=8" defer></script>
+  <script src="js/products.js?v=8" defer></script>
+  <script src="js/cart.js?v=8" defer></script>
+  <script src="js/checkout.js?v=8" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">KicksbyNick</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+      </nav>
+      <div class="header-actions">
+        <a class="action-search" href="shop.html#search">Search</a>
+        <a class="action-account" href="login.html">Account</a>
+        <a class="action-cart" href="cart.html">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container cart-page checkout-page">
+    <a class="text-link" id="back-link" href="cart.html">Back to cart</a>
+    <h1 id="page-title" tabindex="-1">Checkout</h1>
+
+    <div class="status" id="status">
+      <p id="status-text" role="status">Loading your order…</p>
+      <button class="button button-secondary" id="status-button" type="button" hidden>Try again</button>
+      <a class="button button-main" id="status-link" href="shop.html" hidden>Shop sneakers</a>
+    </div>
+
+    <!-- js/checkout.js checks each field and shows its message. The fields have no name
+         attribute, so the browser can never send what is typed in them. -->
+    <form class="cart-layout" id="checkout-form" novalidate hidden>
+      <div class="form-sections">
+        <section class="form-section" aria-labelledby="shipping-title">
+          <h2 id="shipping-title">Shipping details</h2>
+          <div class="form-field">
+            <label for="full-name">Full name</label>
+            <input class="field" id="full-name" type="text" autocomplete="shipping name" maxlength="80" required aria-describedby="full-name-error">
+            <p class="field-error" id="full-name-error" hidden></p>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input class="field" id="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error">
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone number</label>
+              <input class="field" id="phone" type="tel" autocomplete="tel" maxlength="20" required aria-describedby="phone-error">
+              <p class="field-error" id="phone-error" hidden></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="address">Address</label>
+            <input class="field" id="address" type="text" autocomplete="shipping street-address" maxlength="200" required aria-describedby="address-error">
+            <p class="field-error" id="address-error" hidden></p>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="city">City</label>
+              <input class="field" id="city" type="text" autocomplete="shipping address-level2" maxlength="60" required aria-describedby="city-error">
+              <p class="field-error" id="city-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="state">State</label>
+              <select class="field" id="state" autocomplete="shipping address-level1" required aria-describedby="state-error">
+                <option value="">Select a state</option>
+                <option>Andaman and Nicobar Islands</option>
+                <option>Andhra Pradesh</option>
+                <option>Arunachal Pradesh</option>
+                <option>Assam</option>
+                <option>Bihar</option>
+                <option>Chandigarh</option>
+                <option>Chhattisgarh</option>
+                <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                <option>Delhi</option>
+                <option>Goa</option>
+                <option>Gujarat</option>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jammu and Kashmir</option>
+                <option>Jharkhand</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Ladakh</option>
+                <option>Lakshadweep</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Manipur</option>
+                <option>Meghalaya</option>
+                <option>Mizoram</option>
+                <option>Nagaland</option>
+                <option>Odisha</option>
+                <option>Puducherry</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Sikkim</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Tripura</option>
+                <option>Uttar Pradesh</option>
+                <option>Uttarakhand</option>
+                <option>West Bengal</option>
+              </select>
+              <p class="field-error" id="state-error" hidden></p>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="pin">PIN code</label>
+            <input class="field" id="pin" type="text" inputmode="numeric" autocomplete="shipping postal-code" maxlength="7" required aria-describedby="pin-error">
+            <p class="field-error" id="pin-error" hidden></p>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="payment-title">
+          <h2 id="payment-title">Payment information</h2>
+          <p class="form-note">This is a student project, so no money is taken. Please don't enter a real card. Use the test number <strong>4111 1111 1111 1111</strong> with any future date and any 3 digits.</p>
+          <div class="form-field">
+            <label for="card-name">Name on card</label>
+            <input class="field" id="card-name" type="text" placeholder="Name as shown on card" autocomplete="off" maxlength="80" required aria-describedby="card-name-error">
+            <p class="field-error" id="card-name-error" hidden></p>
+          </div>
+          <div class="form-field">
+            <label for="card-number">Card number</label>
+            <input class="field" id="card-number" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="off" maxlength="19" required aria-describedby="card-number-error">
+            <p class="field-error" id="card-number-error" hidden></p>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="expiry">Expiry date</label>
+              <input class="field" id="expiry" type="text" inputmode="numeric" placeholder="MM/YY" autocomplete="off" maxlength="5" required aria-describedby="expiry-error">
+              <p class="field-error" id="expiry-error" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="cvv">CVV</label>
+              <input class="field" id="cvv" type="text" inputmode="numeric" placeholder="3 digits" autocomplete="off" maxlength="3" required aria-describedby="cvv-error">
+              <p class="field-error" id="cvv-error" hidden></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="order-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <dl class="order-items" id="order-items"></dl>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div class="summary-total"><dt>Total</dt><dd id="total"></dd></div>
+        </dl>
+        <button class="button button-main" type="submit">Place order</button>
+      </section>
+    </form>
+
+    <!-- Shown after the order is placed -->
+    <div class="confirmation" id="confirmation" hidden>
+      <p id="confirmation-text"></p>
+      <section class="order-summary" aria-labelledby="order-title">
+        <h2 id="order-title"></h2>
+        <dl class="order-items" id="confirmation-items"></dl>
+        <dl>
+          <div class="summary-total"><dt>Total</dt><dd id="confirmation-total"></dd></div>
+        </dl>
+      </section>
+      <p>This is a student project, so no money was taken and nothing will be delivered.</p>
+      <a class="button button-main" href="shop.html">Continue shopping</a>
+    </div>
+
+    <noscript><p>Turn on JavaScript in your browser to check out.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo">KicksbyNick</p>
+        <p class="footer-line">Sneakers for the street, the court and the run.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -145,8 +145,12 @@ h2,
   justify-content: center;
   height: 48px;
   padding: 0 var(--space-24);
+  border: 0;
   border-radius: var(--radius-4);
+  font-family: inherit;
+  font-size: 16px;
   font-weight: 600;
+  cursor: pointer;
 }
 
 .button-main {
@@ -162,9 +166,6 @@ h2,
   border: 1px solid var(--color-black);
   background: var(--color-white);
   color: var(--color-black);
-  font-family: inherit;
-  font-size: inherit;
-  cursor: pointer;
 }
 
 .button-secondary:hover {
@@ -415,8 +416,9 @@ h2,
   appearance: none;
 }
 
-/* Arrow for the sort menu and the filter button */
+/* Arrow for the sort and state menus and the filter button */
 #sort,
+#state,
 .filter-toggle {
   appearance: none;
   padding-right: 40px;
@@ -669,10 +671,6 @@ h2,
 
 .buy-form .button {
   width: 100%;
-  border: 0;
-  font-family: inherit;
-  font-size: 16px;
-  cursor: pointer;
 }
 
 /* Keeps its height so the page doesn't jump when a message appears */
@@ -843,6 +841,86 @@ h2,
   margin: 0;
 }
 
+/* ---------- Checkout page ---------- */
+.checkout-page h1 {
+  margin-top: var(--space-8);
+}
+
+.checkout-page h1:focus {
+  outline: none;
+}
+
+.form-sections,
+.form-section {
+  display: grid;
+  gap: var(--space-16);
+  align-content: start;
+}
+
+.form-sections {
+  gap: var(--space-48);
+}
+
+.form-section h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.form-row {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* A field with a mistake has a thicker red border and a message below it */
+.field[aria-invalid="true"] {
+  padding-inline: 15px;
+  border: 2px solid var(--color-red);
+}
+
+.field-error {
+  margin-top: var(--space-8);
+  color: var(--color-red);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-note {
+  padding: var(--space-16);
+  border-radius: var(--radius-4);
+  background: var(--color-light-grey);
+  font-size: 14px;
+}
+
+.form-note strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.order-items:empty {
+  display: none;
+}
+
+.order-summary dd {
+  flex-shrink: 0;
+}
+
+.confirmation {
+  display: grid;
+  gap: var(--space-24);
+  max-width: 760px;
+}
+
+.confirmation .button {
+  justify-self: start;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--color-black);
@@ -957,6 +1035,15 @@ h2,
   .cart-item {
     grid-template-columns: 128px minmax(0, 1fr) auto;
     column-gap: var(--space-24);
+  }
+
+  .form-section h2 {
+    font-size: 28px;
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
   }
 
   .product-layout {

@@ -70,6 +70,29 @@ function getCartCount() {
   return getCart().reduce((total, item) => total + item.quantity, 0);
 }
 
+// Gets the details of the products in the cart from the API, as a map from ID to product.
+// Items the store no longer sells are dropped from the cart.
+async function fetchCartProducts() {
+  const cart = getCart();
+  if (cart.length === 0) return new Map();
+
+  const ids = [...new Set(cart.map((item) => item.id))];
+  const list = ids.map((id) => `"${encodeURIComponent(id)}"`).join(",");
+  const found = await fetchProducts(`id=in.(${list})&select=id,name,brand,price,image`);
+  const products = new Map(found.map((product) => [product.id, product]));
+
+  const discontinued = ids.filter((id) => !products.has(id));
+  if (discontinued.length > 0) {
+    saveCart(getCart().filter((item) => !discontinued.includes(item.id)));
+  }
+  return products;
+}
+
+// Adds up the cart. Shipping is free, so this is also the order total.
+function getCartTotal(cart, products) {
+  return cart.reduce((total, item) => total + products.get(item.id).price * item.quantity, 0);
+}
+
 function showCartCount() {
   document.querySelector(".action-cart").textContent = `Cart (${getCartCount()})`;
 }

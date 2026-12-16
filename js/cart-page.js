@@ -14,10 +14,10 @@ let products = new Map(); // product details from the API, by ID
 /* ---------- Totals ---------- */
 
 function showTotals() {
-  const subtotal = getCart().reduce((total, item) => total + products.get(item.id).price * item.quantity, 0);
+  const total = rupees.format(getCartTotal(getCart(), products));
   cartTitle.textContent = `Your cart (${getCartCount()})`;
-  document.getElementById("subtotal").textContent = rupees.format(subtotal);
-  document.getElementById("total").textContent = rupees.format(subtotal); // shipping is free
+  document.getElementById("subtotal").textContent = total;
+  document.getElementById("total").textContent = total; // shipping is free
 }
 
 /* ---------- Cart items ---------- */
@@ -122,31 +122,21 @@ function showEmptyCart() {
 }
 
 async function loadCart() {
-  const cart = getCart();
-  if (cart.length === 0) {
+  if (getCart().length === 0) {
     showEmptyCart();
     return;
   }
 
   showStatus("Loading your cart…");
   try {
-    // Fetch only the products in the cart, so names and prices are always up to date.
-    const ids = [...new Set(cart.map((item) => item.id))];
-    const list = ids.map((id) => `"${encodeURIComponent(id)}"`).join(",");
-    const found = await fetchProducts(`id=in.(${list})&select=id,name,brand,price,image`);
-    products = new Map(found.map((product) => [product.id, product]));
-
-    // Drop items the store no longer sells.
-    const available = cart.filter((item) => products.has(item.id));
-    if (available.length < cart.length) {
-      saveCart(available);
-    }
-    if (available.length === 0) {
+    products = await fetchCartProducts();
+    const cart = getCart();
+    if (cart.length === 0) {
       showEmptyCart();
       return;
     }
 
-    cartList.replaceChildren(...available.map(createCartItem));
+    cartList.replaceChildren(...cart.map(createCartItem));
     showTotals();
     statusBox.hidden = true;
     cartContent.hidden = false;
