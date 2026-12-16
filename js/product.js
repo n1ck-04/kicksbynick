@@ -1,6 +1,5 @@
 // Product details page: shows one product, its photos and its reviews from the API.
 
-const MAX_QUANTITY = 10;
 const PHOTO_VIEWS = ["side", "top", "back", "sole"];
 
 const statusBox = document.getElementById("status");
@@ -109,14 +108,33 @@ moreButton.addEventListener("click", () => setQuantity(quantity + 1));
 
 buyForm.addEventListener("change", () => {
   buyMessage.textContent = "";
+  buyMessage.classList.remove("is-error", "is-success");
 });
 
-// Task 7 makes this add the product to the cart.
+// Adds the chosen size and quantity to the cart, then says what happened.
 buyForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const size = new FormData(buyForm).get("size");
-  buyMessage.classList.toggle("is-error", !size);
-  buyMessage.textContent = size ? "The cart is coming soon." : "Select a size first.";
+  const size = Number(new FormData(buyForm).get("size"));
+  buyMessage.classList.remove("is-error", "is-success");
+  if (!size) {
+    buyMessage.classList.add("is-error");
+    buyMessage.textContent = "Select a size first.";
+    return;
+  }
+
+  const added = addToCart(productId, size, quantity);
+  let message = "Added to cart. ";
+  if (added === 0) {
+    message = `Your cart already has ${MAX_QUANTITY} of this size, the most you can order. `;
+  } else if (added < quantity) {
+    message = `Added ${added}. You can order up to ${MAX_QUANTITY} of each size. `;
+  }
+
+  const link = document.createElement("a");
+  link.href = "cart.html";
+  link.textContent = "View cart";
+  buyMessage.classList.toggle("is-success", added > 0);
+  buyMessage.replaceChildren(message, link);
 });
 
 /* ---------- Reviews ---------- */

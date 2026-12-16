@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart | KicksbyNick</title>
+  <meta name="description" content="Review the sneakers in your KicksbyNick cart, change quantities or remove items.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/cart-page.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">KicksbyNick</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+      </nav>
+      <div class="header-actions">
+        <a class="action-search" href="shop.html#search">Search</a>
+        <a class="action-account" href="login.html">Account</a>
+        <a class="action-cart" href="cart.html" aria-current="page">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container cart-page">
+    <h1 id="cart-title">Your cart</h1>
+
+    <div class="status" id="status">
+      <p id="status-text" role="status">Loading your cart…</p>
+      <button class="button button-secondary" id="status-button" type="button" hidden>Try again</button>
+      <a class="button button-main" id="status-link" href="shop.html" hidden>Shop sneakers</a>
+    </div>
+
+    <!-- js/cart-page.js fills this in with the saved cart, then shows it -->
+    <div class="cart-layout" id="cart-content" hidden>
+      <ul class="cart-items" id="cart-items"></ul>
+
+      <section class="order-summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">Order summary</h2>
+        <dl>
+          <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div><dt>Shipping</dt><dd>Free</dd></div>
+          <div class="summary-total"><dt>Total</dt><dd id="total"></dd></div>
+        </dl>
+        <a class="button button-main" href="checkout.html">Checkout</a>
+        <a class="button button-secondary" href="shop.html">Continue shopping</a>
+      </section>
+    </div>
+
+    <!-- Tells screen readers about changes to the cart -->
+    <p class="visually-hidden" id="cart-update" role="status"></p>
+
+    <noscript><p>Turn on JavaScript in your browser to see your cart.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo">KicksbyNick</p>
+        <p class="footer-line">Sneakers for the street, the court and the run.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
