@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sneaker details | KicksbyNick</title>
+  <meta name="description" content="See photos, sizes, price and customer reviews for this sneaker at KicksbyNick.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/product.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">KicksbyNick</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+      </nav>
+      <div class="header-actions">
+        <a class="action-search" href="shop.html#search">Search</a>
+        <a class="action-account" href="login.html">Account</a>
+        <a class="action-cart" href="cart.html">Cart (0)</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container product-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> / <a href="shop.html">Shop</a><span id="breadcrumb-product" aria-current="page"></span>
+    </nav>
+
+    <div class="status" id="status">
+      <p id="status-text" role="status">Loading sneaker…</p>
+      <button class="button button-secondary" id="status-button" type="button" hidden>Try again</button>
+      <a class="button button-secondary" id="status-link" href="shop.html" hidden>See all sneakers</a>
+    </div>
+
+    <!-- js/product.js fills this in with data from the API, then shows it -->
+    <div id="product" hidden>
+      <div class="product-layout">
+        <section class="gallery" aria-label="Product photos">
+          <img class="gallery-main" id="main-photo" alt="" width="600" height="600">
+          <div class="gallery-thumbnails" id="thumbnails"></div>
+        </section>
+
+        <section class="product-info" aria-labelledby="product-title">
+          <div>
+            <p class="info-brand" id="product-brand"></p>
+            <h1 id="product-title"></h1>
+            <p class="info-rating" id="product-rating"></p>
+            <p class="info-price" id="product-price"></p>
+          </div>
+
+          <form class="buy-form" id="buy-form" novalidate>
+            <fieldset class="size-selector">
+              <legend>Select size (UK)</legend>
+              <div class="size-options" id="size-options"></div>
+            </fieldset>
+
+            <div class="quantity" role="group" aria-labelledby="quantity-label">
+              <p class="quantity-label" id="quantity-label">Quantity</p>
+              <div class="quantity-control">
+                <button type="button" id="quantity-less" aria-label="Decrease quantity">−</button>
+                <output id="quantity">1</output>
+                <button type="button" id="quantity-more" aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+
+            <div>
+              <button class="button button-main" type="submit">Add to cart</button>
+              <p class="buy-message" id="buy-message" role="status"></p>
+            </div>
+          </form>
+
+          <div>
+            <h2 class="description-title">Description</h2>
+            <p id="product-description"></p>
+          </div>
+        </section>
+      </div>
+
+      <section class="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Customer reviews</h2>
+        <ul class="review-list" id="review-list"></ul>
+      </section>
+    </div>
+
+    <noscript><p>Turn on JavaScript in your browser to see this sneaker.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="logo">KicksbyNick</p>
+        <p class="footer-line">Sneakers for the street, the court and the run.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
