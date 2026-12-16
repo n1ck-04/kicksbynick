@@ -70,6 +70,9 @@ ul {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   background: var(--color-white);
   color: var(--color-black);
   font-family: var(--font-body);
@@ -1000,7 +1003,9 @@ h2,
 }
 
 /* ---------- Footer ---------- */
+/* Stays at the bottom of the window on short pages */
 .site-footer {
+  margin-top: auto;
   background: var(--color-black);
   color: var(--color-white);
 }
